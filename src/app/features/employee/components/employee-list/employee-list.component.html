@@ -1,0 +1,108 @@
+<div class="overflow-x-auto">
+  <table
+    class="w-full min-w-[64rem]"
+    mat-table
+    matSort
+    (matSortChange)="onSortChange($event)"
+    [matSortActive]="sortActive"
+    [matSortDirection]="sortDirection"
+    [dataSource]="dataSource">
+
+    <ng-container matColumnDef="username">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Username
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.username }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Nama
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.firstName }} {{ row.lastName }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Email
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.email }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="birthDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Tanggal Lahir
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.birthDate | date:'d MMMM y':undefined:'id-ID' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="basicSalary">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Gaji Pokok
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.basicSalary | currency:'IDR':'Rp. ':'1.2-2':'id-ID' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="group">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Departemen
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.group }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Tanggal Bergabung
+      </th>
+      <td mat-cell *matCellDef="let row"> {{ row.description | date:'d MMMM y':undefined:'id-ID' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>
+        Status
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <span
+            class="inline-flex min-w-20 justify-center rounded-full
+            px-3 py-1 text-xs font-medium"
+            [class.bg-emerald-50]="row.status === 'Active'"
+            [class.text-emerald-800]="row.status === 'Active'"
+            [class.bg-rose-50]="row.status !== 'Active'"
+            [class.text-rose-800]="row.status !== 'Active'"
+          >
+              {{ row.status === 'Active' ? 'Aktif' : 'Nonaktif' }}
+
+          </span>
+        </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>
+        Aksi
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <app-actions-menu
+          [data]="row"
+          [withDetail]="true"
+          [withEdit]="true"
+          [disableDelete]="false"
+          (actionSelected)="onActionSelected($event)"
+        >
+
+        </app-actions-menu>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+  </table>
+</div>
+<div class="w-full flex justify-end">
+  <app-paginator
+    [length]="dataTotal"
+    [pageIndex]="page - 1"
+    [pageSize]="limit"
+    (pageChange)="onPageChange($event)"
+  ></app-paginator>
+</div>

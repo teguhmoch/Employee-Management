@@ -1,0 +1,5 @@
+<div class="flex flex-wrap items-center gap-3 py-1">
+  <span>Hapus {{ name }} dari daftar karyawan?</span>
+  <button type="button" class="rounded px-3 py-2 underline" (click)="ref.dismiss()">Batal</button>
+  <button type="button" class="rounded bg-red-800 px-3 py-2 font-semibold text-white" (click)="ref.dismissWithAction()">Hapus</button>
+</div>

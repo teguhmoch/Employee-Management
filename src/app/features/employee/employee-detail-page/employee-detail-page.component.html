@@ -1,0 +1,27 @@
+<section class="mx-auto space-y-6 ">
+  <!-- header -->
+  <header class="space-y-3">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">
+        Detail Karyawan
+      </h1>
+    </div>
+  </header>
+
+   @if (employee(); as person) {
+    <app-employee-detail [employee]="person" />
+  } @else {
+    <p>Karyawan tidak ditemukan.</p>
+  }
+
+  <footer class="flex justify-end mt-4">
+    <a
+      routerLink="/employee"
+      queryParamsHandling="preserve"
+      class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+    >OK</a>
+</footer>
+
+
+</section>
+

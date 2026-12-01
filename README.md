@@ -1,59 +1,42 @@
-# EmployeeManagement
+## Tentang Aplikasi
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Employee Management adalah aplikasi Angular untuk mencari, menambah, melihat, mengedit, dan menghapus data karyawan. Aplikasi menggunakan 100 data karyawan contoh dan satu akun demo. Login dan perubahan data disimpan di `sessionStorage` pada tab browser. Aplikasi dapat dijalankan tanpa konfigurasi backend, database, atau file `.env`.
 
-## Development server
+## Environment
 
-To start a local development server, run:
+| Komponen | Versi yang digunakan |
+|---|---|
+| Node.js | 24.19.0 |
+| npm | 11.17.0 |
+| Angular, Angular CLI, dan Angular Material | 22.3.0 |
+| TypeScript | 6.0.3 |
+| Tailwind CSS | 4.3.5 |
 
-```bash
-ng serve
-```
+## Cara Menjalankan Aplikasi
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Buka terminal di folder utama proyek yang berisi `package.json` dan `package-lock.json`. Periksa versi Node.js dan npm.
 
-## Code scaffolding
+   ```bash
+   node --version
+   npm --version
+   ```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. Instal dependensi sesuai versi di `package-lock.json`.
 
-```bash
-ng generate component component-name
-```
+   ```bash
+   npm ci
+   ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Jalankan server pengembangan menggunakan Angular CLI lokal proyek.
 
-```bash
-ng generate --help
-```
+   ```bash
+   npm start
+   ```
 
-## Building
+4. Buka [halaman login](http://localhost:4200/login) dan masuk menggunakan akun demo.
 
-To build the project run:
+   | Username | Password |
+   |---|---|
+   | `admin` | `DemoAdmin123!` |
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+5. Setelah login berhasil, aplikasi akan membuka halaman **Daftar Karyawan** di `/employee`. Untuk menghentikan server, tekan `Ctrl+C` di terminal.

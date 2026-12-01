@@ -1,0 +1,24 @@
+<div class="min-h-dvh bg-slate-50 text-slate-900
+            md:grid md:grid-cols-[224px_minmax(0,1fr)]
+            lg:grid-cols-[256px_minmax(0,1fr)]">
+  <aside
+    id="primary-navigation"
+    [class.hidden]="!menuOpen()"
+    class="bg-slate-900 px-4 py-5 text-white
+           md:sticky md:top-0 md:flex md:h-dvh md:flex-col"
+  >
+    <app-sidenav (linkSelected)="menuOpen.set(false)" />
+    <app-footer class="mt-auto hidden md:block" />
+  </aside>
+
+  <div class="min-w-0 bg-slate-100">
+    <app-topnav
+      [menuOpen]="menuOpen()"
+      (menuToggle)="toggleMenu()"
+    />
+
+    <main class="mx-auto w-full max-w-[1440px] p-4 sm:p-6 lg:p-8">
+      <router-outlet />
+    </main>
+  </div>
+</div>

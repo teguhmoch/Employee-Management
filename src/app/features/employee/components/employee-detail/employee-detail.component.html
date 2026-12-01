@@ -1,0 +1,89 @@
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+  <div>
+    <article class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <header class="border-b border-slate-200 px-6 py-4">
+        <h2 class="font-semibold text-slate-900">
+          Informasi Pribadi
+        </h2>
+      </header>
+      <div class="p-6">
+        <div class="flex flex-col space-y-4">
+
+          <div class="grid grid-cols-2">
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Nama Depan</span>
+              <span class="mt-1 font-medium text-slate-900">{{employee().firstName}}</span>
+            </div>
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Nama Belakang</span>
+              <span class="mt-1 font-medium text-slate-900">{{employee().lastName}}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Alamat Email</span>
+              <span class="mt-1 font-medium text-slate-900">{{employee().email}}</span>
+            </div>
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Username</span>
+              <span class="mt-1 font-medium text-slate-900">{{employee().username}}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1">
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Tanggal Lahir</span>
+              <span class="mt-1 font-medium text-slate-900">{{employee().birthDate | date:'d MMMM y':undefined:'id-ID'}}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div>
+    <article class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <header class="border-b border-slate-200 px-6 py-4">
+        <h2 class="font-semibold text-slate-900">
+          Informasi Karyawan
+        </h2>
+      </header>
+      <div class="p-6">
+        <div class="flex flex-col space-y-4">
+
+          <div class="grid grid-cols-1">
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Departemen</span>
+              <span class="mt-1 font-medium text-slate-900">{{employee().group}}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Gaji Pokok</span>
+              <span class="mt-1 font-medium text-slate-900">{{ employee().basicSalary | currency:'IDR':'Rp. ':'1.2-2':'id-ID' }}</span>
+            </div>
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Status</span>
+              <span class="mt-1 font-medium text-slate-900">{{ employee().status === 'Active' ? 'Aktif' : 'Nonaktif' }}</span>
+            </div>
+          </div>
+
+
+
+          <div class="grid grid-cols-1">
+            <div class="flex flex-col space-x-2 justify-start">
+              <span class="text-sm text-slate-500">Tanggal Bergabung</span>
+              <span class="mt-1 font-medium text-slate-900">{{ employee().description | date:'d MMMM y':undefined:'id-ID' }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </article>
+  </div>
+
+</div>
+

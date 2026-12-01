@@ -1,0 +1,41 @@
+<button
+  type="button"
+  mat-icon-button
+  [matMenuTriggerFor]="actionMenu"
+  matTooltip="Aksi karyawan"
+  aria-label="Buka menu aksi karyawan"
+>
+  <ng-icon name="heroEllipsisVertical" size="20" aria-hidden="true" />
+</button>
+
+<mat-menu #actionMenu="matMenu" class="employee-action-menu" xPosition="before">
+  @if (withDetail) {
+    <button type="button" mat-menu-item (click)="onActionSelected('view')">
+      <span class="inline-flex min-w-28 items-center gap-3 text-slate-700">
+        <ng-icon name="heroEye" size="18" aria-hidden="true" />
+        <span>Detail</span>
+      </span>
+    </button>
+  }
+
+  @if (withEdit) {
+    <button type="button" mat-menu-item (click)="onActionSelected('update')">
+      <span class="inline-flex min-w-28 items-center gap-3 text-slate-700">
+        <ng-icon name="heroPencil" size="18" aria-hidden="true" />
+        <span>Edit</span>
+      </span>
+    </button>
+  }
+
+  @if (!disableDelete) {
+    <div class="mx-3 my-1 border-t border-slate-200" role="separator"></div>
+    <button type="button" mat-menu-item (click)="onActionSelected('delete')">
+      <span class="inline-flex min-w-28 items-center gap-3 text-red-700">
+        <ng-icon name="heroTrash" size="18" aria-hidden="true" />
+        <span>Hapus</span>
+      </span>
+    </button>
+  }
+
+  <ng-content select="[actionMenuButtons]"></ng-content>
+</mat-menu>

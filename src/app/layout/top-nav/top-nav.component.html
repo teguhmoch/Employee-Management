@@ -1,0 +1,35 @@
+<header class="flex min-h-16 items-center gap-4 border-b
+               border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+  <button
+    type="button"
+    aria-controls="primary-navigation"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="menuToggle.emit()"
+    class="rounded-md border border-slate-300 px-3 py-2
+           text-sm font-medium md:hidden"
+  >
+    {{ menuOpen() ? 'Tutup menu' : 'Menu' }}
+  </button>
+
+  <button
+    type="button"
+    [matMenuTriggerFor]="accountMenu"
+    class="ml-auto inline-flex min-h-10 shrink-0 items-center gap-2
+          rounded-lg border border-slate-200 bg-white px-3
+          text-sm font-medium text-slate-700 hover:bg-slate-50
+          focus-visible:outline-2 focus-visible:outline-indigo-600"
+    >
+    <ng-icon name="heroUserCircle" size="20" aria-hidden="true" />
+    <span>Akun</span>
+    <ng-icon name="heroChevronDown" size="16" aria-hidden="true" />
+  </button>
+
+  <mat-menu #accountMenu="matMenu" xPosition="before">
+    <button mat-menu-item type="button" (click)="signOut()">
+        <span class="inline-flex items-center gap-3">
+          <ng-icon name="heroArrowRightStartOnRectangle" size="20" aria-hidden="true" />
+            Keluar
+        </span>
+      </button>
+  </mat-menu>
+</header>

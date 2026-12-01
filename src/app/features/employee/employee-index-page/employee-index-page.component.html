@@ -1,0 +1,67 @@
+<section aria-labelledby="employee-heading" class="space-y-5">
+  <h1
+    id="employee-heading"
+    class="text-3xl font-bold tracking-tight text-slate-900"
+  >
+    Daftar karyawan
+  </h1>
+  <button type="button" (click)="onActionSelected({ action: 'add' })"
+          class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+    Tambah karyawan
+  </button>
+
+  <div class="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <form
+      role="search"
+      (submit)="$event.preventDefault(); onSearch(search.value, department.value)"
+      class="flex flex-col gap-3 border-b border-slate-200
+             p-4 sm:flex-row sm:items-end sm:p-5"
+    >
+      <label class="flex min-w-0 flex-1 flex-col gap-1.5">
+        <span class="text-sm font-medium text-slate-700">Cari karyawan</span>
+        <input
+          #search
+          type="search"
+          [value]="filters.keyword"
+          placeholder="Nama, email, atau departemen"
+          class="h-10 w-full rounded-lg border border-slate-300 bg-white
+                 px-3 text-sm text-slate-900 placeholder:text-slate-400
+                 focus:border-indigo-500 focus:outline-2
+                 focus:outline-indigo-200"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="text-sm font-medium text-slate-700">Departemen</span>
+
+        <select
+          #department
+          class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+        >
+          <option value="" [selected]="filters.department === ''">Semua departemen</option>
+
+          @for (group of departments; track group) {
+            <option [value]="group" [selected]="filters.department === group">
+              {{ group }}
+            </option>
+          }
+
+        </select>
+      </label>
+
+      <button
+        type="submit"
+        class="h-10 rounded-lg bg-indigo-600 px-5 text-sm font-semibold
+               text-white hover:bg-indigo-700"
+      >
+        Cari
+      </button>
+    </form>
+
+    <app-employee-list
+      [filters]="filters"
+      (actionSelected)="onActionSelected($event)"
+    />
+    
+  </div>
+</section>

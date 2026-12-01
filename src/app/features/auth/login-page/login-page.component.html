@@ -1,0 +1,31 @@
+<main class="grid min-h-dvh place-items-center bg-slate-50 p-4 text-slate-900">
+  <section aria-labelledby="login-title" class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <h1 id="login-title" class="mb-6 text-2xl font-semibold tracking-tight">Login Employee Management</h1>
+    <form [formGroup]="form" (ngSubmit)="signIn()" (input)="error.set('')" class="grid gap-4">
+      <div>
+        <label for="username" class="mb-1 block text-sm font-medium">Username</label>
+        <input id="username" formControlName="username" type="text" autocomplete="username" required
+               class="w-full rounded-lg border border-slate-400 px-3 py-2 focus-visible:outline-indigo-600"
+               [attr.aria-invalid]="form.controls.username.touched && form.controls.username.invalid"
+               [attr.aria-describedby]="form.controls.username.touched && form.controls.username.invalid ? 'username-error' : null" />
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <p id="username-error" class="mt-1 text-sm text-red-700">Masukkan username anda.</p>
+        }
+      </div>
+      <div>
+        <label for="password" class="mb-1 block text-sm font-medium">Kata sandi</label>
+        <input id="password" formControlName="password" type="password" autocomplete="current-password" required
+               class="w-full rounded-lg border border-slate-400 px-3 py-2 focus-visible:outline-indigo-600"
+               [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+               [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : null" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <p id="password-error" class="mt-1 text-sm text-red-700">Masukkan kata sandi Anda.</p>
+        }
+      </div>
+      @if (error()) { <p role="alert" class="text-sm text-red-700">{{ error() }}</p> }
+      <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 font-medium text-white hover:bg-indigo-700">
+        Masuk
+      </button>
+    </form>
+  </section>
+</main>

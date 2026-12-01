@@ -1,0 +1,35 @@
+@reference "tailwindcss";
+@layer components {
+  .app-form-control {
+    @apply w-full rounded-lg border border-slate-300
+           bg-white px-3 py-2.5 text-sm text-slate-900
+           outline-none transition
+           placeholder:text-slate-400
+           focus:border-indigo-500
+           focus:ring-2 focus:ring-indigo-100
+           disabled:cursor-not-allowed
+           disabled:bg-slate-100;
+  }
+
+  .app-form-label {
+    @apply mb-2 block text-sm font-medium text-slate-700;
+  }
+
+  .app-form-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+
+  .app-form-control.ng-invalid.ng-touched {
+    @apply border-red-500 focus:border-red-500
+           focus:ring-red-100;
+  }
+
+  .app-form-card {
+    @apply overflow-hidden rounded-xl
+           border border-slate-200 bg-white;
+  }
+
+  .app-form-card-header {
+    @apply border-b border-slate-200 px-6 py-4;
+  }
+}
